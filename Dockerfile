@@ -32,4 +32,6 @@ RUN uv export --no-hashes --no-emit-project \
     uv pip install --system --no-cache --no-deps . && \
     uv pip install --system --no-cache --force-reinstall --no-deps --index-url https://download.pytorch.org/whl/cpu torchcodec==0.17.0
 
+RUN ln -sf /usr/local/lib/python3.12/dist-packages/_rocm_sdk_devel/lib/librocdxg.so.1 /usr/local/lib/librocdxg.so && ldconfig
+
 CMD ["python3", "gradio_app.py", "--server-name", "0.0.0.0", "--server-port", "7860"]
