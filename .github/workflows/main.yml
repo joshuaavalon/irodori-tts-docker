@@ -26,4 +26,4 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: joshuaavalon/irodori-tts:latest
+          tags: ghcr.io/joshuaavalon/irodori-tts:latest
