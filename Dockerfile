@@ -21,14 +21,6 @@ WORKDIR /app
 RUN git clone https://github.com/Aratako/Irodori-TTS.git . && \
     git checkout "${IRODORI_COMMIT}"
 
-RUN uv export --no-hashes --no-emit-project \
-    --no-emit-package torch \
-    --no-emit-package torchaudio \
-    --no-emit-package torchvision \
-    --no-emit-package triton \
-    --no-emit-package pytorch-triton-rocm \
-    -o requirements.txt && \
-    uv pip install --system --no-cache -r requirements.txt && \
-    uv pip install --system --no-cache --no-deps .
+RUN uv sync --extra rocm
 
 CMD ["python3", "gradio_app.py", "--server-name", "0.0.0.0", "--server-port", "7860"]
